@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Small Widget (2x2) - Compact view -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:orientation="vertical"
+    android:padding="8dp"
+    android:gravity="center">
+
+    <!-- Rank Emoji -->
+    <TextView
+        android:id="@+id/widget_rank_emoji"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="👹"
+        android:textSize="32sp"
+        android:layout_marginBottom="4dp" />
+
+    <!-- Screen Time -->
+    <TextView
+        android:id="@+id/widget_screen_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="3h 45m"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="2dp" />
+
+    <!-- Streak -->
+    <TextView
+        android:id="@+id/widget_streak"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🔥 5 day streak"
+        android:textSize="12sp"
+        android:textColor="#FFFFFF" />
+
+</LinearLayout>

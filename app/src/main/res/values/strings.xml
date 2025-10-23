@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Touch Some Grass</string>
+    <string name="widget_description">Shows your screen time with judgmental messages</string>
+</resources>
