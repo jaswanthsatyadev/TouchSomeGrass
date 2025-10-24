@@ -32,15 +32,15 @@ val GoblinPurpleLight = Color(0xFFD05CE3)
 val GoblinPurpleDark = Color(0xFF6A0080)
 val GoblinPurpleContainer = Color(0xFFE1BEE7)
 
-// Background Colors
-val BackgroundLight = Color(0xFFFAFAFA)
+// Background Colors - Neutral and welcoming
+val BackgroundLight = Color(0xFFF5F7FA)        // Soft blue-gray
 val SurfaceLight = Color(0xFFFFFFFF)
-val SurfaceVariantLight = Color(0xFFF5F5F5)
+val SurfaceVariantLight = Color(0xFFECEFF1)    // Light blue-gray
 
-// Dark Mode (for future use)
-val BackgroundDark = Color(0xFF1B5E20)
-val SurfaceDark = Color(0xFF2E7D32)
-val SurfaceVariantDark = Color(0xFF388E3C)
+// Dark Mode (for future use) - Less green, more neutral
+val BackgroundDark = Color(0xFF1A1C1E)         // Dark gray
+val SurfaceDark = Color(0xFF2B2D2F)            // Medium dark gray
+val SurfaceVariantDark = Color(0xFF3E4042)     // Lighter dark gray
 
 // Neutral Colors
 val OnPrimaryLight = Color(0xFFFFFFFF)

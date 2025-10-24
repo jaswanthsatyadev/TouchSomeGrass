@@ -434,20 +434,6 @@ Button: "Start Judging Me"
 Mark onboarding complete in DataStore
 Output: Clear onboarding, all permissions granted, app configured, user understands concept
 PHASE 13: ACHIEVEMENTS SYSTEM
-Goal: Unlock badges for milestones
-Tasks:
-Define achievement list:
-First Touch: Touch grass for the first time
-Weekend Warrior: Touch grass on Saturday AND Sunday
-Week Streak: 7-day streak
-Month Streak: 30-day streak
-Grass Lord: 61-day streak
-Reformed Goblin: Go from 6hrs to <2hrs daily
-50 Touches: Complete 50 grass touches
-No Violations: Complete a week with 0 limit violations
-Early Bird: Touch grass before 8am
-Night Owl: Maintain streak for 30 days
-Achievement detection logic in repository
 Unlock notification when achieved
 Display in Achievements screen
 Share achievement as image (with funny certificate design)

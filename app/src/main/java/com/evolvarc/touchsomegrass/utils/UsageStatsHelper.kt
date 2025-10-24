@@ -1,8 +1,11 @@
 package com.evolvarc.touchsomegrass.utils
 
+import android.app.AppOpsManager
 import android.app.usage.UsageStats
 import android.app.usage.UsageStatsManager
 import android.content.Context
+import android.os.Build
+import android.os.Process
 import com.evolvarc.touchsomegrass.data.local.entity.UsageStatsEntity
 import java.util.Calendar
 
@@ -108,18 +111,52 @@ object UsageStatsHelper {
     
     /**
      * Check if usage stats permission granted
+     * Uses both AppOpsManager and actual query to verify permission
      */
     fun hasUsageStatsPermission(context: Context): Boolean {
-        val usageStatsManager = context.getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
-        val endTime = System.currentTimeMillis()
-        val startTime = endTime - 1000
-        
-        val usageStats = usageStatsManager.queryUsageStats(
-            UsageStatsManager.INTERVAL_DAILY,
-            startTime,
-            endTime
-        )
-        
-        return !usageStats.isNullOrEmpty()
+        return try {
+            // Method 1: Check using AppOpsManager (most reliable)
+            val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as? AppOpsManager
+            if (appOps != null) {
+                val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    appOps.unsafeCheckOpNoThrow(
+                        AppOpsManager.OPSTR_GET_USAGE_STATS,
+                        Process.myUid(),
+                        context.packageName
+                    )
+                } else {
+                    @Suppress("DEPRECATION")
+                    appOps.checkOpNoThrow(
+                        AppOpsManager.OPSTR_GET_USAGE_STATS,
+                        Process.myUid(),
+                        context.packageName
+                    )
+                }
+                
+                if (mode == AppOpsManager.MODE_ALLOWED) {
+                    return true
+                }
+            }
+            
+            // Method 2: Try to actually query usage stats as fallback
+            val usageStatsManager = context.getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager
+            if (usageStatsManager != null) {
+                val endTime = System.currentTimeMillis()
+                val startTime = endTime - (1000 * 60 * 60 * 24) // Last 24 hours
+                
+                val usageStats = usageStatsManager.queryUsageStats(
+                    UsageStatsManager.INTERVAL_DAILY,
+                    startTime,
+                    endTime
+                )
+                
+                // If we get a non-null result (even if empty), permission is granted
+                return usageStats != null
+            }
+            
+            false
+        } catch (e: Exception) {
+            false
+        }
     }
 }

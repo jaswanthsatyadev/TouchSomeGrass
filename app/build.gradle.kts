@@ -74,6 +74,9 @@ dependencies {
     // ML Kit
     implementation(libs.mlkit.image.labeling)
     
+    // Coroutines for Play Services (ML Kit)
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
+    
     // WorkManager
     implementation(libs.work.runtime.ktx)
     

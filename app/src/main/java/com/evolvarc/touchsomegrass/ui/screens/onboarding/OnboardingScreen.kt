@@ -397,7 +397,7 @@ private fun PermissionsPage(viewModel: OnboardingViewModel) {
             PermissionCard(
                 emoji = "🔔",
                 title = "Notifications",
-                description = "To annoy you into going outside",
+                description = "To send you reminders (tap Settings → Notifications → Enable)",
                 granted = permissionsState.notificationsGranted,
                 onGrant = { viewModel.requestNotificationPermission() }
             )
@@ -408,7 +408,7 @@ private fun PermissionsPage(viewModel: OnboardingViewModel) {
             PermissionCard(
                 emoji = "📷",
                 title = "Camera",
-                description = "To verify you actually touched grass",
+                description = "To verify grass photos (tap Permissions → Camera → Allow)",
                 granted = permissionsState.cameraGranted,
                 onGrant = { viewModel.requestCameraPermission() }
             )
@@ -419,7 +419,7 @@ private fun PermissionsPage(viewModel: OnboardingViewModel) {
             PermissionCard(
                 emoji = "👁️",
                 title = "Accessibility Service",
-                description = "To detect your doom scrolling",
+                description = "Find \"Touch Some Grass\" in the list and enable it",
                 granted = permissionsState.accessibilityGranted,
                 onGrant = { viewModel.requestAccessibilityPermission() }
             )

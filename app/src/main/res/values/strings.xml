@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">Touch Some Grass</string>
     <string name="widget_description">Shows your screen time with judgmental messages</string>
+    <string name="accessibility_service_description">Touch Some Grass uses this service to detect doom scrolling patterns and help you track your screen time more accurately. This service does not collect or share any personal data.</string>
 </resources>

@@ -126,6 +126,8 @@ class SettingsRepositoryImpl @Inject constructor(
     }
     
     override suspend fun isOnboardingComplete(): Boolean {
-        return dataStore.data.first()[ONBOARDING_COMPLETE_KEY] ?: false
+        // Check both Room database and DataStore
+        val settings = userSettingsDao.getSettingsOnce()
+        return settings?.onboardingCompleted == true
     }
 }

@@ -23,7 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import com.evolvarc.touchsomegrass.domain.viewmodel.SettingsViewModel
+import com.evolvarc.touchsomegrass.ui.screens.settings.SettingsViewModel
 import com.evolvarc.touchsomegrass.ui.components.FadeInContent
 import com.evolvarc.touchsomegrass.ui.components.GrassButton
 
@@ -148,7 +148,7 @@ fun SettingsScreen(
             item {
                 SettingsSection(title = "🔥 Roast Intensity") {
                     RoastIntensitySelector(
-                        currentIntensity = settings?.roastIntensity ?: "Medium",
+                        currentIntensity = settings?.roastIntensity?.name?.lowercase()?.replaceFirstChar { it.uppercase() } ?: "Medium",
                         onIntensitySelected = { viewModel.updateRoastIntensity(it) }
                     )
                 }
@@ -295,7 +295,7 @@ fun SettingsScreen(
     if (showAppSelectionDialog) {
         AppSelectionDialog(
             installedApps = installedApps,
-            selectedApps = settings?.monitoredApps ?: emptySet(),
+            selectedApps = settings?.monitoredApps?.toSet() ?: emptySet(),
             onDismiss = { showAppSelectionDialog = false },
             onConfirm = { selectedApps ->
                 viewModel.updateMonitoredApps(selectedApps)
@@ -421,10 +421,10 @@ data class AppInfo(
 
 @Composable
 fun AppSelectionDialog(
-    installedApps: List<AppInfo>,
+    installedApps: List<com.evolvarc.touchsomegrass.ui.screens.settings.InstalledApp>,
     selectedApps: Set<String>,
     onDismiss: () -> Unit,
-    onConfirm: (Set<String>) -> Unit
+    onConfirm: (List<String>) -> Unit
 ) {
     var tempSelectedApps by remember { mutableStateOf(selectedApps) }
     val context = LocalContext.current
@@ -473,7 +473,7 @@ fun AppSelectionDialog(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = appInfo.name,
+                                text = appInfo.appName,
                                 style = MaterialTheme.typography.bodyMedium
                             )
                         }
@@ -485,7 +485,7 @@ fun AppSelectionDialog(
             TextButton(
                 onClick = { 
                     if (tempSelectedApps.isNotEmpty()) {
-                        onConfirm(tempSelectedApps)
+                        onConfirm(tempSelectedApps.toList())
                     }
                 },
                 enabled = tempSelectedApps.isNotEmpty()

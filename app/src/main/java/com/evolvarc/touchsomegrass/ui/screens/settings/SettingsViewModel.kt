@@ -12,6 +12,8 @@ import com.evolvarc.touchsomegrass.data.repository.GrassTouchRepository
 import com.evolvarc.touchsomegrass.data.repository.NotificationRepository
 import com.evolvarc.touchsomegrass.data.repository.SettingsRepository
 import com.evolvarc.touchsomegrass.data.repository.UsageStatsRepository
+import com.evolvarc.touchsomegrass.domain.model.RoastIntensity
+import com.evolvarc.touchsomegrass.domain.model.UserRank
 import com.evolvarc.touchsomegrass.domain.model.UserSettings
 import com.evolvarc.touchsomegrass.utils.Constants
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -27,8 +29,30 @@ class SettingsViewModel @Inject constructor(
     private val notificationRepository: NotificationRepository
 ) : ViewModel() {
     
-    val settings: StateFlow<UserSettings?> = settingsRepository.getUserSettings()
+    val settings: StateFlow<UserSettings?> = settingsRepository.getSettings()
+        .map { entity -> 
+            entity?.let { 
+                UserSettings(
+                    monitoredApps = it.monitoredApps.split(",").filter { it.isNotBlank() },
+                    dailyLimitMinutes = it.dailyLimitMinutes,
+                    roastIntensity = RoastIntensity.fromString(it.roastIntensity),
+                    realityCheckEnabled = it.realityCheckEnabled,
+                    memeNotificationsEnabled = it.memeNotificationsEnabled,
+                    firstInstallDate = it.firstInstallDate,
+                    onboardingCompleted = it.onboardingCompleted,
+                    currentStreak = it.currentStreak,
+                    longestStreak = it.longestStreak,
+                    lastStreakDate = it.lastStreakDate,
+                    totalGrassTouches = it.totalGrassTouches,
+                    currentLevel = it.currentLevel,
+                    currentRank = UserRank.fromString(it.currentRank)
+                )
+            }
+        }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+    
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
     
     private val _showResetDialog = MutableStateFlow(false)
     val showResetDialog: StateFlow<Boolean> = _showResetDialog.asStateFlow()
@@ -87,6 +111,11 @@ class SettingsViewModel @Inject constructor(
     }
     
     /**
+     * Alias for UI compatibility
+     */
+    fun updateRealityCheckEnabled(enabled: Boolean) = toggleRealityCheck(enabled)
+    
+    /**
      * Toggle meme notifications
      */
     fun toggleMemeNotifications(enabled: Boolean) {
@@ -94,6 +123,11 @@ class SettingsViewModel @Inject constructor(
             settingsRepository.updateMemeNotificationsEnabled(enabled)
         }
     }
+    
+    /**
+     * Alias for UI compatibility
+     */
+    fun updateMemeNotificationsEnabled(enabled: Boolean) = toggleMemeNotifications(enabled)
     
     /**
      * Show/hide reset confirmation dialog

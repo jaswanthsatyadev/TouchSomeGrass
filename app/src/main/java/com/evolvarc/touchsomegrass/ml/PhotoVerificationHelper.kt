@@ -50,10 +50,10 @@ class PhotoVerificationHelper @Inject constructor() {
             // ML Kit image labeling
             val inputImage = InputImage.fromBitmap(bitmap, 0)
             val labeler = ImageLabeling.getClient(ImageLabelerOptions.DEFAULT_OPTIONS)
-            val labels = labeler.process(inputImage).await()
+            val labels: List<com.google.mlkit.vision.label.ImageLabel> = labeler.process(inputImage).await()
             
             // Check for outdoor labels (case-insensitive)
-            val matchedLabels = labels
+            val matchedLabels: List<String> = labels
                 .filter { label ->
                     Constants.MLKit.OUTDOOR_LABELS.any { outdoorLabel ->
                         outdoorLabel.equals(label.text, ignoreCase = true)

@@ -16,20 +16,20 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
 private val DarkColorScheme = darkColorScheme(
-    primary = GrassGreenLight,
+    primary = SkyBlueLight,
     onPrimary = OnPrimaryLight,
-    primaryContainer = GrassGreenDark,
-    onPrimaryContainer = GrassGreenLight,
+    primaryContainer = SkyBlueDark,
+    onPrimaryContainer = SkyBlueLight,
     
-    secondary = SkyBlueLight,
+    secondary = GrassGreenLight,
     onSecondary = OnSecondaryLight,
-    secondaryContainer = SkyBlueDark,
-    onSecondaryContainer = SkyBlueLight,
+    secondaryContainer = GrassGreenDark,
+    onSecondaryContainer = GrassGreenLight,
     
-    tertiary = AccentPinkLight,
+    tertiary = GoblinPurpleLight,
     onTertiary = OnPrimaryLight,
-    tertiaryContainer = AccentPinkDark,
-    onTertiaryContainer = AccentPinkLight,
+    tertiaryContainer = GoblinPurpleDark,
+    onTertiaryContainer = GoblinPurpleLight,
     
     error = ErrorRedLight,
     onError = OnPrimaryLight,
@@ -46,20 +46,20 @@ private val DarkColorScheme = darkColorScheme(
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = GrassGreen,
+    primary = SkyBlue,
     onPrimary = OnPrimaryLight,
-    primaryContainer = GrassGreenContainer,
-    onPrimaryContainer = GrassGreenDark,
+    primaryContainer = SkyBlueContainer,
+    onPrimaryContainer = SkyBlueDark,
     
-    secondary = SkyBlue,
+    secondary = GrassGreen,
     onSecondary = OnSecondaryLight,
-    secondaryContainer = SkyBlueContainer,
-    onSecondaryContainer = SkyBlueDark,
+    secondaryContainer = GrassGreenContainer,
+    onSecondaryContainer = GrassGreenDark,
     
-    tertiary = AccentPink,
+    tertiary = GoblinPurple,
     onTertiary = OnPrimaryLight,
-    tertiaryContainer = AccentPinkContainer,
-    onTertiaryContainer = AccentPinkDark,
+    tertiaryContainer = GoblinPurpleContainer,
+    onTertiaryContainer = GoblinPurpleDark,
     
     error = ErrorRed,
     onError = OnPrimaryLight,

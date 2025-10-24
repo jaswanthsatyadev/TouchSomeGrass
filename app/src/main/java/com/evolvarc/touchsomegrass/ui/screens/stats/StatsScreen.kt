@@ -34,7 +34,6 @@ import com.patrykandpatrick.vico.compose.cartesian.rememberCartesianChart
 import com.patrykandpatrick.vico.compose.common.component.rememberLineComponent
 import com.patrykandpatrick.vico.compose.common.component.rememberShapeComponent
 import com.patrykandpatrick.vico.compose.common.of
-import com.patrykandpatrick.vico.compose.common.shader.color
 import com.patrykandpatrick.vico.core.cartesian.axis.HorizontalAxis
 import com.patrykandpatrick.vico.core.cartesian.axis.VerticalAxis
 import com.patrykandpatrick.vico.core.cartesian.data.CartesianChartModelProducer
@@ -294,14 +293,7 @@ fun WeekTab(stats: WeekStatsData) {
                     if (stats.dailyData.isNotEmpty()) {
                         CartesianChartHost(
                             chart = rememberCartesianChart(
-                                rememberLineCartesianLayer(
-                                    lines = listOf(
-                                        rememberLineComponent(
-                                            color = MaterialTheme.colorScheme.primary,
-                                            thickness = 3.dp
-                                        )
-                                    )
-                                ),
+                                rememberLineCartesianLayer(),
                                 startAxis = rememberStartAxis(
                                     title = "Hours"
                                 ),
@@ -403,18 +395,7 @@ fun MonthTab(stats: MonthStatsData) {
                     if (stats.weeklyData.isNotEmpty()) {
                         CartesianChartHost(
                             chart = rememberCartesianChart(
-                                rememberColumnCartesianLayer(
-                                    columns = listOf(
-                                        rememberLineComponent(
-                                            color = MaterialTheme.colorScheme.primary,
-                                            thickness = 16.dp,
-                                            shape = com.patrykandpatrick.vico.core.common.shape.Shape.rounded(
-                                                topLeftPercent = 40,
-                                                topRightPercent = 40
-                                            )
-                                        )
-                                    )
-                                ),
+                                rememberColumnCartesianLayer(),
                                 startAxis = rememberStartAxis(
                                     title = "Hours"
                                 ),
